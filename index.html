@@ -208,14 +208,24 @@ function toast(msg, undo) {
 async function write(id, job) {
   if (busy.has(id)) return false;
   busy.add(id);
+  const slow = setTimeout(() => toast("Not saved yet because the connection is bad. Keep this page open and it will save when you're back online."), 5000);
   try { await job(); return true; }
   catch (e) {
     console.error(e);
     toast(e?.code === 'resource-exhausted' ? "That didn't save. The site hit its free limit for today, so try again tomorrow."
+      : e?.code === 'not-found' ? 'That task was deleted by someone else.'
+      : e?.message === 'answered' ? 'Too late to change that. They already answered your request.'
       : e?.code === 'permission-denied' ? "That didn't save. The database rules turned it down." : "That didn't save. Check your connection and try again.");
     return false;
-  } finally { busy.delete(id); }
+  } finally { clearTimeout(slow); busy.delete(id); }
 }
+// Changes to a request on someone else's list go through only if they haven't answered it in the meantime.
+const ifAsking = (ref, change) => db.runTransaction(async tx => {
+  const s = await tx.get(ref);
+  if (!s.exists) throw {code: 'not-found'};
+  if (!['request', 'declined'].includes(s.data().status)) throw new Error('answered');
+  change(tx);
+});
 const patch = (t, data) => write(t.id, () => db.doc('tasks/' + t.id).update(data));
 async function move(t, status, msg) {
   const before = {status:t.status, doneAt:t.doneAt ?? null, doneDay:t.doneDay ?? null};
@@ -225,7 +235,8 @@ async function move(t, status, msg) {
 }
 async function remove(t, msg) {
   const {id, ...body} = t;
-  if (await write(id, () => db.doc('tasks/' + id).delete()))
+  const ref = db.doc('tasks/' + id);
+  if (await write(id, () => t.owner === me ? ref.delete() : ifAsking(ref, tx => tx.delete(ref))))
     toast(msg, () => write(id, () => db.doc('tasks/' + id).set(body)));
 }
 
@@ -343,7 +354,7 @@ function draw() {
 }
 
 const radio = name => document.querySelector('input[name=' + name + ']:checked')?.value;
-const syncDay = () => $('daybox').hidden = $('wherebox').hidden || radio('where') !== 'done';
+const syncDay = () => $('daybox').hidden = $('dayin').disabled = $('wherebox').hidden || radio('where') !== 'done';
 function openTask(owner, t, draft) {
   const own = owner === me, asking = t ? t.status === 'request' : !own;
   editing = {owner, id: t?.id || null};
@@ -376,7 +387,7 @@ $('taskform').addEventListener('submit', async e => {
   }
   $('save').disabled = true;
   const ref = old ? db.doc('tasks/' + old.id) : db.collection('tasks').doc();
-  const ok = await write(ref.id, () => old ? ref.update(data) : ref.set({owner, by: me, createdAt: Date.now(), status: 'request', ...data}));
+  const ok = await write(ref.id, () => old ? (owner === me ? ref.update(data) : ifAsking(ref, tx => tx.update(ref, data))) : ref.set({owner, by: me, createdAt: Date.now(), status: 'request', ...data}));
   $('save').disabled = false;
   if (ok) { $('dlg').close(); if (!old && owner !== me) toast('Request sent to ' + nameOf(owner) + '.'); }
 });
@@ -388,7 +399,7 @@ $('joinform').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('nick').value.trim(); if (!name) return;
   const old = members.find(m => m.id === me);
-  if (!old && members.some(m => m.name.toLowerCase() === name.toLowerCase())) return toast('That name already has a list. If it\'s yours, pick it below.');
+  if (members.some(m => m.id !== me && m.name.toLowerCase() === name.toLowerCase())) return toast('That name is taken. If it\'s you, pick it below.');
   const id = old ? me : db.collection('members').doc().id;
   if (await write('me', () => db.doc('members/' + id).set({name, joinedAt: old?.joinedAt || Date.now()}))) { remember(id); renaming = false; $('nick').value = ''; draw(); }
 });
@@ -402,6 +413,12 @@ addEventListener('hashchange', draw);
 $('week').replaceChildren(...['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => el('span', {}, d)));
 
 function say(msg) { $('status').textContent = msg || ''; $('status').hidden = !msg; }
+// Wait for a finger or mouse to lift before redrawing, so a friend's update can't swallow a tap.
+let held = false, waiting = false;
+const update = () => { if (held) waiting = true; else draw(); };
+addEventListener('pointerdown', () => held = true, true);
+for (const type of ['pointerup','pointercancel']) addEventListener(type, () => setTimeout(() => { held = false; if (waiting) { waiting = false; draw(); } }), true);
+addEventListener('beforeunload', e => { if (busy.size) e.preventDefault(); });
 function start() {
   draw();
   if (!window.firebaseConfig?.projectId) return say('This site isn\'t connected to its database yet.');
@@ -413,7 +430,7 @@ function start() {
   let freshM = false, freshT = false;
   const got = () => {
     if (freshM && freshT) { clearTimeout(slow); say(''); }
-    draw();
+    update();
   };
   db.collection('members').onSnapshot(s => {
     members = s.docs.map(x => ({...x.data(), id: x.id})).map(m => ({...m, name: String(m.name || 'Someone')})).sort((a,b) => a.joinedAt - b.joinedAt);
