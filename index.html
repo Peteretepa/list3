@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>League 3 checklist</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#151413;--paper:#262422;--rule:#3b3834;--ink:#f0ebe0;--soft:#b3aca0;--ask:#8dbcff;--red:#ff8272;--hand:"Patrick Hand","Segoe Print","Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,.title{font-family:var(--hand);font-weight:400}
+header,main{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:20px 16px}
+h1{font-size:40px;line-height:1.05;margin-right:auto}
+main{padding-bottom:72px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 14px;border:1px solid #625c54;border-radius:6px;background:none;cursor:pointer}
+button:hover{background:#ffffff12}
+button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--ink);color:#1b1917;border-color:var(--ink);font-weight:700}
+button.main:hover{background:#fff}
+button.text{border-color:transparent;padding-inline:8px;color:var(--soft)}
+button.text:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ask);outline-offset:2px}
+nav{display:flex;gap:4px}
+nav a{padding:9px 12px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+input,textarea{width:100%;min-height:44px;padding:9px 12px;background:#1a1817;border:1px solid #625c54;border-radius:6px}
+textarea{min-height:110px;resize:vertical}
+.sheet{background:var(--paper);border-radius:4px;padding:34px 0 14px;box-shadow:0 10px 24px #0007;background-image:radial-gradient(circle at 50% 16px,var(--desk) 5.5px,transparent 6px);background-size:28px 100%}
+.sheet>*{padding-inline:18px}
+#sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px;align-items:start}
+.sheet>ul{padding:0}
+.head button{flex:none}
+.head{display:flex;align-items:center;gap:10px;padding-bottom:10px}
+.head h2{font-size:32px;line-height:1.1;margin-right:auto;overflow-wrap:anywhere}
+.sheet h3{font-size:15px;color:var(--soft);padding-block:16px 5px;border-bottom:1px solid var(--rule)}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;border-bottom:1px solid var(--rule);background:linear-gradient(#80443e,#80443e) 52px 0/1px 100% no-repeat;padding:4px 10px 4px 4px!important;gap:0 14px;align-items:start}
+.title{font-size:21px;line-height:1.3;overflow-wrap:anywhere;padding-top:8px}
+.meta{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.note{font-size:15px;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;padding-bottom:4px}
+.note a{color:var(--ask)}
+.high{color:var(--red);font-weight:700}
+summary{cursor:pointer;font-size:14px;color:var(--soft);padding-block:6px}
+.box{width:44px;padding:0;border:0;display:grid;place-items:center}
+.box i{width:23px;height:23px;border:2px solid var(--ink);border-radius:3px;display:block}
+.box:not(:disabled):hover i{background:#ffffff30}
+.box:disabled{opacity:1}
+.box:disabled i{border-color:#777067}
+.box svg,.tick{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done .title{text-decoration:line-through;text-decoration-thickness:1px;color:var(--soft)}
+.ask .title,.ask .meta{color:var(--ask)}
+.ask .box i{border-style:dashed;border-color:var(--ask)}
+.declined .title{text-decoration:line-through}
+.acts{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.under{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px;padding-block:4px 8px}
+.empty{color:var(--soft);padding-block:12px}
+.blank{background:none;border:2px dashed #4b4640;box-shadow:none;padding:28px 6px}
+.blank h2{font-size:26px;margin-bottom:6px}
+.notice{background:var(--paper);border-radius:4px;padding:18px;margin-bottom:22px}
+#join form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:12px}
+#join label{flex:1 1 220px}
+#pickbox{margin-top:18px}#pick{margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{display:flex;align-items:center;gap:6px}
+.chips button[aria-pressed=true]{background:#ffffff1f;border-color:var(--ink)}
+.tick{width:18px;height:18px;flex:none;stroke-width:4}
+.cal{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:22px;align-items:start}
+.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.week span{padding:6px 8px;font-size:14px;color:var(--soft)}
+.grid{border-top:1px solid var(--rule)}
+.day{border:0;border-bottom:1px solid var(--rule);border-radius:0;min-height:88px;padding:6px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.day b{font:20px/1.2 var(--hand)}
+.day span{display:flex;flex-wrap:wrap;gap:1px;font-size:13px}
+.day.today b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.day[aria-pressed=true]{background:#ffffff1f}
+.day.none b{color:#938c81}
+#total{color:var(--soft);padding-top:14px}
+#logday .sheet,#log .sheet{margin-bottom:22px}
+.who{display:inline-flex;align-items:center;gap:4px}
+#find{max-width:420px;margin-bottom:14px;display:block}
+dialog{width:min(520px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:1px solid #625c54;border-radius:6px;padding:22px}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:30px;line-height:1.1;margin-bottom:12px;overflow-wrap:anywhere}
+dialog form{display:grid;gap:14px}
+label{display:grid;gap:5px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+legend{margin-bottom:4px}
+fieldset label{display:flex;align-items:center;gap:8px;min-height:44px}
+input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#del{margin-left:auto;color:var(--red)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#1b1917;border-radius:6px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:12px;min-height:52px;box-shadow:0 6px 20px #000a}
+#toast button{border-color:#1b1917;font-weight:700}
+#toast button:hover{background:#0002}
+@media(max-width:820px){.cal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){h1{flex-basis:100%}nav a{padding-inline:10px}.day{min-height:64px;padding:4px}.week span{padding:6px 4px}.day .tick{width:14px;height:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>League 3</h1>
+  <nav aria-label="Views"><a href="#lists">Lists</a><a href="#calendar">Calendar</a><a href="#log">Log</a></nav>
+</header>
+<main>
+  <p id="status" class="notice" role="status">Opening the notebook…</p>
+  <section id="join" class="notice" hidden>
+    <h2 id="joinhead">Start your list</h2>
+    <form id="joinform"><label for="nick">What should everyone call you?<input id="nick" maxlength="30" autocomplete="nickname" required></label><button class="main">Save name</button><button type="button" id="keep">Cancel</button></form>
+    <div id="pickbox"><p id="picklabel"></p><div class="chips" id="pick"></div></div>
+  </section>
+  <section id="lists" aria-label="Lists" hidden><div id="sheets"></div></section>
+  <section id="calendar" aria-label="Calendar" hidden>
+    <div class="chips" id="calchips"></div>
+    <div class="cal">
+      <div class="sheet">
+        <div class="head"><h2 id="month"></h2><button id="prev" aria-label="Previous month">←</button><button id="now">Today</button><button id="next" aria-label="Next month">→</button></div>
+        <div class="week" id="week" aria-hidden="true"></div>
+        <div class="grid" id="grid"></div>
+        <p id="total"></p>
+      </div>
+      <div id="logday" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="log" aria-label="Log" hidden>
+    <input id="find" type="search" placeholder="Search finished tasks" aria-label="Search finished tasks">
+    <div class="chips" id="logchips"></div>
+    <div id="days"></div>
+    <button id="older">Show older days</button>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dlghead">
+  <h2 id="dlghead"></h2>
+  <form id="taskform">
+    <label for="ttl">Task<input id="ttl" maxlength="200" required autocomplete="off"></label>
+    <label for="nt">Notes (optional)<textarea id="nt" maxlength="4000"></textarea></label>
+    <fieldset><legend>Priority</legend>
+      <label><input type="radio" name="pri" id="pri-low" value="low">Low</label>
+      <label><input type="radio" name="pri" id="pri-normal" value="normal">Normal</label>
+      <label><input type="radio" name="pri" id="pri-high" value="high">Urgent</label></fieldset>
+    <fieldset id="wherebox"><legend>Put it under</legend>
+      <label><input type="radio" name="where" id="where-plan" value="plan">Planning</label>
+      <label><input type="radio" name="where" id="where-doing" value="doing">Doing</label>
+      <label><input type="radio" name="where" id="where-done" value="done">Done</label></fieldset>
+    <label id="daybox" for="dayin">Finished on<input id="dayin" type="date"></label>
+    <div class="row"><button class="main" id="save">Save</button><button type="button" id="cancel">Cancel</button><button type="button" id="del">Delete</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden><span id="toastmsg"></span><button id="undo">Undo</button></div>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const COLORS = ['#ffd166','#7ddba3','#ff9bc0','#c3a6ff','#ffab73','#6fd6e8','#d8e070','#e0b8a0'];
+const VIEWS = ['lists','calendar','log'];
+const pad = n => String(n).padStart(2,'0');
+const key = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => key(new Date());
+const parse = k => { const [y,m,d] = String(k).split('-').map(Number); return new Date(y,m-1,d); };
+const nice = k => k === today() ? 'Today' : parse(k).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+
+let db = null, me = null, gotMembers = false, gotTasks = false, renaming = false;
+let members = [], tasks = [];
+let who = '', shown = 30, picked = today(), editing = null, toastTimer = 0;
+let month = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+const busy = new Set(), openNotes = new Set();
+
+// Builds elements with text only, so nothing people type is ever treated as markup.
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(props || {})) {
+    if (k === 'on') n.addEventListener('click', v);
+    else if (k in n && k !== 'style') n[k] = v;
+    else n.setAttribute(k, v);
+  }
+  n.append(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false));
+  return n;
+}
+function tick(color, cls = 'tick') {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns,'svg'), p = document.createElementNS(ns,'path');
+  s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('class',cls); s.setAttribute('aria-hidden','true');
+  p.setAttribute('d','M4 13l5 6L20 5'); s.append(p); if (color) s.style.color = color;
+  return s;
+}
+const nameOf = id => members.find(m => m.id === id)?.name || 'Someone';
+const colorOf = id => { const i = members.findIndex(m => m.id === id); return i < 0 ? '#b3aca0' : COLORS[i % COLORS.length]; };
+const joined = () => members.some(m => m.id === me);
+const rank = {high:0, normal:1, low:2};
+const byPriority = (a,b) => (rank[a.priority] ?? 1) - (rank[b.priority] ?? 1) || a.createdAt - b.createdAt;
+const newest = (a,b) => a.doneDay < b.doneDay ? 1 : a.doneDay > b.doneDay ? -1 : (b.doneAt || 0) - (a.doneAt || 0);
+const finished = () => tasks.filter(t => t.status === 'done' && t.doneDay && (!who || t.owner === who)).sort(newest);
+
+function toast(msg, undo) {
+  clearTimeout(toastTimer);
+  $('toastmsg').textContent = msg; $('undo').hidden = !undo;
+  $('undo').onclick = () => { $('toast').hidden = true; undo(); };
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => $('toast').hidden = true, 7000);
+}
+async function write(id, job) {
+  if (busy.has(id)) return false;
+  busy.add(id);
+  try { await job(); return true; }
+  catch (e) {
+    console.error(e);
+    toast(e?.code === 'resource-exhausted' ? "That didn't save. The site hit its free limit for today, so try again tomorrow."
+      : e?.code === 'permission-denied' ? "That didn't save. The database rules turned it down." : "That didn't save. Check your connection and try again.");
+    return false;
+  } finally { busy.delete(id); }
+}
+const patch = (t, data) => write(t.id, () => db.doc('tasks/' + t.id).update(data));
+async function move(t, status, msg) {
+  const before = {status:t.status, doneAt:t.doneAt ?? null, doneDay:t.doneDay ?? null};
+  const done = status === 'done';
+  if (await patch(t, {status, doneAt: done ? Date.now() : null, doneDay: done ? today() : null}))
+    toast(msg, () => patch(t, before));
+}
+async function remove(t, msg) {
+  const {id, ...body} = t;
+  if (await write(id, () => db.doc('tasks/' + id).delete()))
+    toast(msg, () => write(id, () => db.doc('tasks/' + id).set(body)));
+}
+
+function noteOf(t) {
+  if (!t.note) return null;
+  const text = String(t.note), box = el('div', {className:'note'});
+  text.split(/(https:\/\/[^\s]+)/).forEach((s,i) => box.append(i % 2 ? el('a', {href:s, target:'_blank', rel:'noopener noreferrer'}, s) : s));
+  if (text.length < 140 && text.split('\n').length < 4) return box;
+  const d = el('details', {open: openNotes.has(t.id)}, el('summary', {}, 'Notes'), box);
+  d.addEventListener('toggle', () => d.open ? openNotes.add(t.id) : openNotes.delete(t.id));
+  return d;
+}
+function metaOf(t, extra) {
+  const bits = [];
+  if (t.priority === 'high') bits.push(el('span', {className:'high'}, 'Urgent'));
+  if (t.priority === 'low') bits.push('Low priority');
+  if (t.by !== t.owner) bits.push((t.status === 'request' || t.status === 'declined' ? 'Requested by ' : 'Added by ') + nameOf(t.by));
+  if (extra) bits.push(extra);
+  return bits.length ? el('div', {className:'meta'}, bits.flatMap((b,i) => i ? [' · ', b] : [b])) : null;
+}
+function row(t) {
+  const mine = t.owner === me, asked = t.by === me;
+  const ask = t.status === 'request' || t.status === 'declined', done = t.status === 'done';
+  const btn = (label, k, on, cls = '') => el('button', {className:cls, 'data-k':t.id + k, 'aria-label':label + ': ' + t.title, on}, label);
+  const box = el('button', {className:'box', 'data-k':t.id + 'box', disabled: !mine || ask,
+    'aria-label': (done ? 'Mark not done: ' : 'Mark done: ') + t.title,
+    on: () => done ? move(t, 'doing', 'Moved back to Doing.') : move(t, 'done', 'Finished. Nice work.')}, done ? tick(colorOf(t.owner), '') : el('i'));
+  const acts = [], under = [];
+  if (mine && t.status === 'plan') acts.push(btn('Start', 'go', () => move(t, 'doing', 'Moved to Doing.')));
+  if (mine && t.status === 'doing') acts.push(btn('Pause', 'go', () => move(t, 'plan', 'Moved back to Planning.')));
+  if (t.status === 'request' && mine) under.push(
+    btn('Accept', 'yes', () => move(t, 'plan', 'Added to Planning.'), 'main'), btn('Decline', 'no', () => move(t, 'declined', 'Request declined.')));
+  if (t.status === 'declined' && (mine || asked)) acts.push(btn('Clear', 'clr', () => remove(t, 'Cleared.'), 'text'));
+  if ((mine && !ask) || (asked && t.status === 'request')) acts.push(btn('Edit', 'ed', () => openTask(t.owner, t), 'text'));
+  return el('li', {className:'task' + (done ? ' done' : '') + (ask ? ' ask' : '') + (t.status === 'declined' ? ' declined' : '')},
+    box, el('div', {}, el('div', {className:'title'}, String(t.title)), metaOf(t, t.status === 'declined' && 'Declined'), noteOf(t)),
+    el('div', {className:'acts'}, acts), under.length ? el('div', {className:'under'}, under) : null);
+}
+
+function drawLists() {
+  const order = [...members].sort((a,b) => (b.id === me) - (a.id === me));
+  const sheets = order.map(m => {
+    const own = m.id === me, all = tasks.filter(t => t.owner === m.id), pick = s => all.filter(t => t.status === s);
+    const done = pick('done').sort(newest);
+    const part = (title, list, none) => [el('h3', {}, title), list.length ? el('ul', {}, list.map(row)) : none ? el('p', {className:'empty'}, none) : null];
+    const asks = all.filter(t => t.status === 'request' || t.status === 'declined').sort((a,b) => (a.status === 'declined') - (b.status === 'declined') || a.createdAt - b.createdAt);
+    return el('article', {className:'sheet', 'aria-label': m.name + "'s list"},
+      el('div', {className:'head'}, el('h2', {}, m.name), 
+        own ? el('button', {className:'text', 'data-k':'rename', on: rename}, 'Name') : null,
+        joined() ? el('button', {className: own ? 'main' : '', 'data-k':'add' + m.id, on: () => openTask(m.id)}, own ? 'Add task' : 'Request') : null),
+      part('Doing', pick('doing').sort(byPriority), 'Nothing on the go.'),
+      part('Planning', pick('plan').sort(byPriority), 'Nothing planned yet.'),
+      part('Done', done.slice(0,5), 'Finished tasks land here.'),
+      done.length > 5 ? el('button', {className:'text', 'data-k':'all' + m.id, on: () => { who = m.id; location.hash = 'log'; draw(); }}, 'See all ' + done.length + ' finished') : null,
+      asks.length ? part('Requests', asks) : null);
+  });
+  if (members.length < 3) sheets.push(el('article', {className:'sheet blank'}, el('h2', {}, 'Room for a friend'),
+    el('p', {}, 'Send them the link to this page. Their list shows up here once they save a name.')));
+  $('sheets').replaceChildren(...sheets);
+}
+function chips(box) {
+  const chip = (id, label) => el('button', {'data-k': box + id, 'aria-pressed': String(who === id), on: () => { who = id; draw(); }}, id ? tick(colorOf(id)) : null, label);
+  $(box).replaceChildren(chip('', 'Everyone'), ...members.map(m => chip(m.id, m.name)));
+}
+function daySheet(k, list) {
+  return el('article', {className:'sheet'}, el('div', {className:'head'}, el('h2', {}, nice(k))),
+    list.length ? el('ul', {style:'border-top:1px solid var(--rule)'}, list.map(t => el('li', {className:'task'},
+      el('span', {className:'box', style:'height:44px'}, tick(colorOf(t.owner), 'tick')),
+      el('div', {}, el('div', {className:'title'}, String(t.title)), metaOf(t, nameOf(t.owner) + ' finished this'), noteOf(t)),
+      t.owner === me ? el('button', {className:'text', 'data-k':'log' + t.id, 'aria-label':'Edit: ' + t.title, on: () => openTask(t.owner, t)}, 'Edit') : null)))
+    : el('p', {className:'empty'}, 'Nothing was finished on this day.'));
+}
+function drawCalendar() {
+  chips('calchips');
+  const by = {}; for (const t of finished()) (by[t.doneDay] ||= []).push(t);
+  const y = month.getFullYear(), m = month.getMonth(), n = new Date(y, m+1, 0).getDate();
+  $('month').textContent = month.toLocaleDateString(undefined, {month:'long', year:'numeric'});
+  const cells = Array.from({length: month.getDay()}, () => el('div', {className:'day'}));
+  const count = {}; let sum = 0;
+  for (let d = 1; d <= n; d++) {
+    const k = key(new Date(y, m, d)), list = by[k] || [];
+    list.forEach(t => { count[t.owner] = (count[t.owner] || 0) + 1; sum++; });
+    cells.push(el('button', {className:'day' + (k === today() ? ' today' : '') + (list.length ? '' : ' none'), 'data-k':'d' + k, 'aria-pressed': String(k === picked),
+      'aria-label': nice(k) + ', ' + list.length + ' finished', on: () => { picked = k; draw(); }},
+      el('b', {}, String(d)), el('span', {}, list.slice(0,6).map(t => tick(colorOf(t.owner))), list.length > 6 ? '+' + (list.length - 6) : null)));
+  }
+  $('grid').replaceChildren(...cells);
+  $('total').textContent = sum ? sum + ' finished this month: ' + Object.entries(count).sort((a,b) => b[1]-a[1]).map(([id,c]) => nameOf(id) + ' ' + c).join(', ') : 'Nothing finished this month.';
+  $('logday').replaceChildren(daySheet(picked, by[picked] || []));
+}
+function drawLog() {
+  chips('logchips');
+  const q = $('find').value.trim().toLowerCase(), days = new Map();
+  for (const t of finished()) if (!q || (t.title + ' ' + (t.note || '')).toLowerCase().includes(q)) days.has(t.doneDay) ? days.get(t.doneDay).push(t) : days.set(t.doneDay, [t]);
+  const all = [...days];
+  $('days').replaceChildren(...(all.length ? all.slice(0, shown).map(([k,l]) => daySheet(k,l))
+    : [el('p', {className:'notice'}, q || who ? 'No finished tasks match.' : 'Nothing finished yet. Tick something off a list and it gets logged here.')]));
+  $('older').hidden = all.length <= shown;
+}
+function draw() {
+  const ready = gotMembers && gotTasks, view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lists';
+  const focus = document.activeElement?.dataset?.k;
+  for (const v of VIEWS) $(v).hidden = !ready || v !== view;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (!ready) return;
+  $('join').hidden = joined() && !renaming;
+  $('joinhead').textContent = joined() ? 'Change your name' : 'Who are you?';
+  $('keep').hidden = !joined();
+  const others = members.filter(m => m.id !== me);
+  $('pickbox').hidden = !others.length;
+  $('picklabel').textContent = joined() ? 'Not ' + nameOf(me) + '? Switch to:' : 'Already have a list? Pick your name:';
+  $('pick').replaceChildren(...others.map(m => el('button', {'data-k':'pick' + m.id, on: () => { remember(m.id); renaming = false; $('nick').value = ''; draw(); }}, m.name)));
+  if (view === 'lists') drawLists(); else if (view === 'calendar') drawCalendar(); else drawLog();
+  if (focus) document.querySelector('[data-k="' + CSS.escape(focus) + '"]')?.focus({preventScroll:true});
+}
+
+const radio = name => document.querySelector('input[name=' + name + ']:checked')?.value;
+const syncDay = () => $('daybox').hidden = $('wherebox').hidden || radio('where') !== 'done';
+function openTask(owner, t, draft) {
+  const own = owner === me, asking = t ? t.status === 'request' : !own;
+  editing = {owner, id: t?.id || null};
+  $('dlghead').textContent = t ? 'Edit task' : own ? 'Add a task' : 'Request something from ' + nameOf(owner);
+  $('ttl').value = draft?.title ?? t?.title ?? ''; $('nt').value = draft?.note ?? t?.note ?? '';
+  $('pri-' + (draft?.priority || (t && t.priority in rank ? t.priority : 'normal'))).checked = true;
+  $('where-' + (draft?.where || (['plan','doing','done'].includes(t?.status) ? t.status : 'plan'))).checked = true;
+  $('dayin').value = draft?.day || t?.doneDay || today(); $('dayin').max = today();
+  $('wherebox').hidden = asking; $('del').hidden = !t; $('save').disabled = false;
+  $('save').textContent = !t && asking ? 'Send request' : 'Save';
+  syncDay();
+  if (!$('dlg').open) $('dlg').showModal();
+  $('ttl').focus();
+}
+$('wherebox').addEventListener('change', syncDay);
+$('cancel').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('close', () => editing = null);
+$('del').addEventListener('click', () => { const t = tasks.find(x => x.id === editing?.id); $('dlg').close(); if (t) remove(t, 'Deleted.'); });
+$('taskform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const title = $('ttl').value.trim(); if (!title || !editing || $('save').disabled) return;
+  const old = tasks.find(t => t.id === editing.id), {owner} = editing;
+  if (editing.id && !old) { $('dlg').close(); return toast('That task was deleted by someone else.'); }
+  const data = {title, note: $('nt').value.trim(), priority: radio('pri')};
+  if (!$('wherebox').hidden) {
+    data.status = radio('where');
+    const done = data.status === 'done';
+    data.doneDay = done ? $('dayin').value || today() : null;
+    data.doneAt = done ? old?.doneAt || Date.now() : null;
+  }
+  $('save').disabled = true;
+  const ref = old ? db.doc('tasks/' + old.id) : db.collection('tasks').doc();
+  const ok = await write(ref.id, () => old ? ref.update(data) : ref.set({owner, by: me, createdAt: Date.now(), status: 'request', ...data}));
+  $('save').disabled = false;
+  if (ok) { $('dlg').close(); if (!old && owner !== me) toast('Request sent to ' + nameOf(owner) + '.'); }
+});
+// This device remembers who you are, so you only pick your name once.
+function remember(id) { me = id; try { localStorage.setItem('league3-me', id); } catch {} }
+$('keep').addEventListener('click', () => { renaming = false; $('nick').value = ''; draw(); });
+function rename() { renaming = true; $('nick').value = nameOf(me); draw(); $('join').scrollIntoView({block:'center'}); $('nick').focus(); }
+$('joinform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('nick').value.trim(); if (!name) return;
+  const old = members.find(m => m.id === me);
+  if (!old && members.some(m => m.name.toLowerCase() === name.toLowerCase())) return toast('That name already has a list. If it\'s yours, pick it below.');
+  const id = old ? me : db.collection('members').doc().id;
+  if (await write('me', () => db.doc('members/' + id).set({name, joinedAt: old?.joinedAt || Date.now()}))) { remember(id); renaming = false; $('nick').value = ''; draw(); }
+});
+const shift = n => { month = new Date(month.getFullYear(), month.getMonth() + n, 1); draw(); };
+$('prev').addEventListener('click', () => shift(-1));
+$('next').addEventListener('click', () => shift(1));
+$('now').addEventListener('click', () => { const d = new Date(); picked = today(); month = new Date(d.getFullYear(), d.getMonth(), 1); draw(); });
+$('find').addEventListener('input', () => { shown = 30; draw(); });
+$('older').addEventListener('click', () => { shown += 30; draw(); });
+addEventListener('hashchange', draw);
+$('week').replaceChildren(...['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => el('span', {}, d)));
+
+function say(msg) { $('status').textContent = msg || ''; $('status').hidden = !msg; }
+function start() {
+  draw();
+  if (!window.firebaseConfig?.projectId) return say('This site isn\'t connected to its database yet.');
+  const slow = setTimeout(() => say("Can't reach the notebook yet. Still trying…"), 10000);
+  if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
+  db = firebase.firestore();
+  try { me = localStorage.getItem('league3-me'); } catch {}
+  const fail = e => { console.error(e); clearTimeout(slow); say('Lost the connection to the notebook. Reload the page to get it back.'); };
+  let freshM = false, freshT = false;
+  const got = () => {
+    if (freshM && freshT) { clearTimeout(slow); say(''); }
+    draw();
+  };
+  db.collection('members').onSnapshot(s => {
+    members = s.docs.map(x => ({...x.data(), id: x.id})).map(m => ({...m, name: String(m.name || 'Someone')})).sort((a,b) => a.joinedAt - b.joinedAt);
+    freshM ||= !s.metadata.fromCache; gotMembers ||= freshM || !s.empty; got();
+  }, fail);
+  db.collection('tasks').onSnapshot(s => {
+    tasks = s.docs.map(x => ({...x.data(), id: x.id}));
+    freshT ||= !s.metadata.fromCache; gotTasks ||= freshT || !s.empty; got();
+  }, fail);
+}
+start();
+}
+</script>
+</body>
+</html>
